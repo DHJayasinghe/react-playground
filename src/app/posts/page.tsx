@@ -1,7 +1,8 @@
-import { use, useEffect, useState } from "react";
-import { fetchDataPromise } from "./app/fetch-data-promise";
+"use client";
+import { useEffect, useState } from "react";
+import { fetchDataPromise } from "../fetch-data-promise";
 
-export default function PostsGrid() {
+export default function Posts() {
   const [data, setData] = useState<any[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -17,10 +18,18 @@ export default function PostsGrid() {
     <>
       <div>
         <p style={{ color: "red" }}>{errorMessage}</p>
-        <table>
+        <table className="table table-striped-columns">
+          <thead>
+            <tr>
+              <th scope="col">Id</th>
+              <th scope="col">Title</th>
+              <th scope="col">Body</th>
+            </tr>
+          </thead>
           <tbody>
             {data.map((post: { id: number; title: string; body: string }) => (
               <tr key={post.id}>
+                <th scope="row">{post.id}</th>
                 <td>{post.title}</td>
                 <td>{post.body}</td>
               </tr>
